@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildathon Guestbook</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 650px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b60;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 25px;
+        }
+
+        nav {
+            text-align: center;
+            margin: 20px;
+        }
+
+        nav a {
+            color: blue;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            height: 100px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .message {
+            background: #f1f5f9;
+            padding: 12px;
+            margin: 10px 0;
+            border-left: 4px solid blue;
+        }
+
+        .empty {
+            text-align: center;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📖 Buildathon Guestbook</h1>
+
+    <nav>
+        <a href="{{ url_for('about') }}">About</a> |
+        <a href="{{ url_for('hello', name='Buildathon') }}">Say Hello</a>
+    </nav>
+
+    <h2>✍️ Sign the Guestbook</h2>
+
+    <form action="{{ url_for('sign') }}" method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter your name"
+            required
+        >
+
+        <textarea
+            name="message"
+            placeholder="Write something nice..."
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Sign the Guestbook
+        </button>
+
+    </form>
+
+    <h2>💬 Messages ({{ messages|length }})</h2>
+
+    {% for m in messages|reverse %}
+
+        <div class="message">
+            <strong>{{ m.name }}</strong>
+            <p>{{ m.message }}</p>
+        </div>
+
+    {% else %}
+
+        <p class="empty">
+            No messages yet. Be the first!
+        </p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
